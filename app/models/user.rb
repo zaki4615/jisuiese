@@ -16,7 +16,7 @@ class User < ApplicationRecord
            foreign_key: :follower_id,
            dependent: :destroy
 
-  has_many :following,
+  has_many :followings,
            through: :active_relationships,
            source: :followed
 
@@ -31,7 +31,7 @@ class User < ApplicationRecord
            source: :follower
 
   
-  def following?(user)
-    following.include?(user)
+  def followings?(user)
+    followings.include?(user)
   end  
 end

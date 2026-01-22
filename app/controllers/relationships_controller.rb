@@ -3,13 +3,13 @@ class RelationshipsController < ApplicationController
 
   def create
     user = User.find(params[:followed_id])
-    current_user.following << user
+    current_user.followings << user
     redirect_back fallback_location: root_path
   end
 
   def destroy
     user = Relationship.find(params[:id]).followed
-    current_user.following.delete(user)
+    current_user.followings.delete(user)
     redirect_back fallback_location: root_path
   end
 end

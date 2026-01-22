@@ -1,5 +1,5 @@
 <% unless current_user == user %>
-  <% if current_user.following?(user) %>
+  <% if current_user.followings?(user) %>
     <%= button_to "フォロー解除",
           relationship_path(
             current_user.active_relationships.find_by(followed_id: user.id)
