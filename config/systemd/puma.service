@@ -1,0 +1,15 @@
+[Unit]
+Description=Puma HTTP Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/jisuiese
+
+ExecStart=/bin/bash -lc 'bundle exec puma -e production'
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
